@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus data changes, 2026-12-02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root {
+  --bg: #f3f4ef; --panel: #fbfbf8; --fg: #1f2620; --muted: #5d675e;
+  --rule: #d5d9cf; --walk: #c9ccc2; --building: #e3e5dd; --water: #cfdde3;
+  --after: #3a5f9e; --before: #5d675e; --dropped: #d1336b; --added: #111111;
+  --del-bg: #f7d9e4; --ins-bg: #dcebe1;
+  --display: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161a17; --panel: #1d221e; --fg: #e6e9e3; --muted: #9aa49b;
+  --rule: #313830; --walk: #3a4139; --building: #2a302b; --water: #22343b;
+  --after: #7fa6ea; --before: #9aa49b; --dropped: #ff6fa3; --added: #ffffff;
+  --del-bg: #4a2232; --ins-bg: #1f3a2b; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #161a17; --panel: #1d221e; --fg: #e6e9e3; --muted: #9aa49b;
+  --rule: #313830; --walk: #3a4139; --building: #2a302b; --water: #22343b;
+  --after: #7fa6ea; --before: #9aa49b; --dropped: #ff6fa3; --added: #ffffff;
+  --del-bg: #4a2232; --ins-bg: #1f3a2b; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 var(--display); padding: 28px 16px 48px; }
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font-size: 1.7rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+h3 { font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
+p { margin: 0; max-width: 68ch; }
+code { font: 0.82rem var(--mono); overflow-wrap: anywhere; }
+.lede { display: grid; gap: 10px; }
+.eyebrow { font: 500 0.72rem var(--mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 6px 12px; color: var(--muted); font-size: 0.85rem; }
+.tile .n { font: 600 1.15rem var(--display); color: var(--fg); margin-right: 6px;
+  font-variant-numeric: tabular-nums; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+figcaption, .more, .quiet { color: var(--muted); font-size: 0.88rem; }
+figcaption strong { color: var(--fg); }
+svg { width: 100%; height: auto; display: block; }
+.closeups { display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.9rem; }
+.controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.controls input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem;
+  color: var(--muted); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.key { width: 26px; height: 0; display: inline-block; border-top: 4px solid; }
+.key.before { border-top: 3px dashed var(--before); }
+.key.after { border-color: var(--after); }
+.key.dropped { border-color: var(--dropped); border-top-width: 6px; }
+.key.added { border-color: var(--added); border-top-width: 3px; }
+.key.building { border-color: var(--walk); border-top-width: 6px; }
+.key.faint { width: 13px; border-top-width: 2px; opacity: 0.55; }
+.water { fill: var(--water); stroke: none; }
+.walkway { fill: none; stroke: var(--walk); stroke-width: 1.2; }
+.building { fill: var(--building); stroke: var(--walk); stroke-width: 1; }
+.before { fill: none; stroke: var(--before); stroke-width: 2.5;
+  stroke-dasharray: 5 5; opacity: 0.85; }
+.after { fill: none; stroke: var(--after); stroke-width: 4; opacity: 0.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.dropped { fill: none; stroke: var(--dropped); stroke-width: 6; opacity: 0.9;
+  stroke-linecap: round; stroke-linejoin: round; }
+.added { fill: none; stroke: var(--added); stroke-width: 2.5;
+  stroke-linecap: round; stroke-linejoin: round; }
+.context-dropped, .context-added { fill: none; stroke-width: 1.5; opacity: 0.55;
+  stroke-linecap: round; stroke-linejoin: round; }
+.context-dropped { stroke: var(--dropped); }
+.context-added { stroke: var(--added); }
+circle.context-dropped { fill: var(--dropped); stroke: none; }
+circle.context-added { fill: var(--added); stroke: none; }
+circle.after { fill: var(--after); }
+circle.added { fill: var(--added); stroke: none; r: 2px; }
+.place { cursor: pointer; transition: opacity 0.15s; }
+.focusing .place:not(.hl) { opacity: 0.2; }
+.place.hl .after, .place.hl .before { stroke-width: 6; opacity: 1; }
+.scale text, .area-number text { font: 500 12px var(--mono); fill: var(--fg);
+  text-anchor: middle; }
+.scale path { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.area-number circle { fill: var(--panel); stroke: var(--fg); stroke-width: 1.5; }
+.hide-before .layer-before, .hide-after .layer-after { display: none; }
+.kind .count { color: var(--muted); font-weight: 400; }
+.cards { display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 12px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card.hl, .card:focus-visible { border-color: var(--fg); outline: none;
+  box-shadow: 0 0 0 1px var(--fg); }
+.meta { color: var(--muted); font-size: 0.82rem; }
+dl { margin: 0; display: grid; gap: 6px; }
+dt { font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); }
+dd { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+del { background: var(--del-bg); text-decoration: line-through; }
+ins { background: var(--ins-bg); text-decoration: none; }
+.items { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.items .del::before { content: "− "; color: var(--dropped); }
+.items .ins::before { content: "+ "; color: var(--muted); }
+.items .del { text-decoration: line-through; }
+.none { color: var(--muted); font-style: italic; }
+a { color: var(--after); }
+.notes ul { margin: 8px 0 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<main id="sheet">
+<header class="lede">
+<div class="eyebrow">St. Olaf campus map data</div>
+<h1>Campus data changes, 2026-12-02</h1>
+<p>2 trails changed shape: Big Woods Trail, Burr Oak Trail. 1 trail changed: Robin Trail. 17 Natural Lands segments added and 16 removed.</p>
+<div class="counts"><div class="tile"><span class="n">0</span>added</div><div class="tile"><span class="n">0</span>removed</div><div class="tile"><span class="n">0</span>renamed</div><div class="tile"><span class="n">3</span>changed</div></div>
+</header>
+<div class="controls" role="group" aria-label="Show"><label><input type="checkbox" id="show-before" checked> Before (dashed)</label><label><input type="checkbox" id="show-after" checked> After (solid)</label></div><figure class="overview"><svg viewBox="0 0 900 900" role="img" aria-label="Overview of every changed place"><path class="context-dropped layer-before" d="M600.1,874.8 605.3,859.8 612.4,845.5 612.9,837.1 624.7,821.6 629.7,810.3 633.0,793.7 622.5,784.4 590.8,767.6 578.4,749.4 574.6,737.5 571.7,725.1 567.5,716.8 565.0,707.9 559.1,700.9 555.9,689.2 548.6,679.4 544.5,671.2 539.0,656.8 532.4,645.9 528.2,636.4 523.1,620.6 517.4,612.4 516.7,601.7 512.9,593.6 511.7,582.9 505.6,562.2 493.2,541.4 490.5,529.8 483.1,519.1 476.3,511.4 469.0,504.1 464.2,496.3 460.3,486.4 453.8,480.0 449.3,470.7 442.9,464.5 438.3,454.0 435.2,444.7 434.1,435.3 429.0,426.5 429.8,417.0 427.3,407.3 431.6,398.9 436.1,386.8 432.6,377.9 426.3,368.8 420.5,358.0 416.1,344.7 415.2,331.2 411.5,309.8 407.2,301.3 407.0,290.7 402.9,280.6 397.5,259.1 395.7,248.0 391.7,239.4 393.8,229.3 399.3,220.9 407.8,212.8 417.5,205.6 426.3,197.7 427.1,187.9 435.6,181.6 445.6,177.4 453.7,169.8 456.9,159.5 457.3,149.3 453.7,138.7 438.9,136.6 423.3,137.8 412.6,141.4 401.4,142.9 394.7,134.1 387.0,127.3 380.9,124.2"/><path class="context-dropped layer-before" d="M250.6,103.8 250.2,104.3 259.7,123.3 277.8,128.3 308.4,128.1 328.5,122.8 350.4,119.4 375.1,122.6 381.7,124.8"/><path class="context-dropped layer-before" d="M404.2,-149.8 405.6,-141.0 409.3,-131.2 412.2,-120.3 416.5,-112.2 417.4,-102.0 425.0,-80.4 425.5,-71.4 426.9,-60.9 424.6,-52.2 428.6,-33.6 431.3,-25.1 432.0,-14.7 433.7,-5.4 433.7,3.7 436.9,34.0 441.6,42.5 449.2,50.0 452.1,51.3"/><path class="context-dropped layer-before" d="M286.8,-107.4 286.1,-108.5"/><path class="context-dropped layer-before" d="M286.1,-108.5 282.6,-113.8"/><path class="context-dropped layer-before" d="M282.6,-113.8 281.4,-115.7"/><path class="context-dropped layer-before" d="M255.5,-217.5 257.2,-215.5 276.8,-206.9 282.2,-199.4 289.6,-191.6 297.2,-185.5 300.0,-176.1 302.0,-165.4 301.3,-155.2 297.6,-146.9 290.9,-140.9 283.7,-132.1 278.7,-124.1 282.6,-113.8"/><path class="context-dropped layer-before" d="M286.1,-108.5 292.6,-106.7 297.5,-106.2 306.8,-106.6 315.7,-110.6 321.2,-118.3 333.9,-133.3 338.6,-143.0 341.9,-152.7 341.8,-162.7 338.9,-184.5 338.4,-200.3 342.5,-216.6 352.2,-234.0 371.7,-242.7 391.8,-242.7 415.9,-234.5 427.7,-226.3 433.9,-206.4 425.7,-188.1 411.8,-170.7 406.6,-149.8"/><path class="context-dropped layer-before" d="M455.1,52.7 458.8,54.4 467.4,60.5 473.9,68.9 480.3,75.7 485.5,85.1 491.6,92.1 496.4,99.8 501.2,109.0 507.3,118.4 509.6,123.4 508.9,135.3 496.1,151.1 473.5,162.8 458.8,168.1"/><path class="context-dropped layer-before" d="M247.9,-230.4 250.9,-212.8 249.6,-196.3 249.5,-182.6 246.5,-136.8 246.0,-71.5 249.1,-49.4 287.9,-24.2 302.3,-3.0 314.1,19.0 306.1,34.7 293.6,43.3 285.3,51.6 276.5,71.1 264.7,87.7 250.6,103.8"/><path class="context-dropped layer-before" d="M248.6,-234.7 247.9,-230.4 250.4,-223.4"/><path class="context-dropped layer-before" d="M108.4,-930.5 109.0,-921.5 115.3,-891.5 115.1,-856.6 120.1,-833.2 120.1,-821.8 118.6,-802.1 119.8,-790.7 123.0,-780.8 123.0,-771.6 124.1,-760.0 127.7,-749.6 137.0,-727.5 141.4,-718.5 152.1,-699.8 156.0,-689.8 161.3,-680.0 168.3,-671.8 181.3,-654.0 185.3,-645.2 196.3,-628.2 203.7,-608.3 209.7,-600.2 227.2,-581.1 233.2,-559.3 235.0,-550.0 240.9,-540.0 250.2,-532.3 257.3,-522.3 262.8,-510.1 264.0,-498.0 262.5,-486.7 259.3,-478.2 258.7,-467.6 260.0,-458.5 258.3,-448.2 255.8,-438.3 256.4,-428.6 251.5,-409.0 248.7,-389.8 252.4,-378.3 266.1,-358.9 263.4,-348.6 255.8,-328.4 252.9,-317.0 253.2,-304.8 250.9,-284.7 254.7,-275.1 255.0,-263.1 251.7,-254.2 249.0,-244.6 248.8,-234.6"/><path class="context-dropped layer-before" d="M-13.7,21.3 -15.7,22.6 -17.6,17.3"/><path class="context-dropped layer-before" d="M-17.6,17.3 -17.6,17.2"/><path class="context-dropped layer-before" d="M-52.4,15.3 -49.4,15.0 -42.6,7.0 -31.4,3.9 -22.0,9.1 -17.6,17.3"/><path class="context-dropped layer-before" d="M-52.4,15.3 -61.1,16.9 -88.5,19.3 -113.1,9.5 -128.5,-3.0 -136.8,-31.0 -134.9,-48.5 -114.1,-68.1 -91.2,-76.0 -78.7,-84.2 -72.0,-101.8 -60.5,-114.6 -57.9,-120.5 -63.4,-127.9 -61.8,-137.4 -62.8,-149.6 -64.7,-162.3 -67.4,-171.9 -72.2,-184.6 -75.3,-196.1 -77.1,-207.7 -80.0,-218.5 -98.5,-271.8 -101.3,-282.3 -104.1,-302.4 -104.3,-312.9 -105.5,-323.6 -105.6,-335.3 -105.2,-346.6 -102.3,-368.7 -101.1,-392.2 -98.9,-403.6 -89.3,-440.0 -88.7,-452.4 -89.1,-464.5 -90.8,-477.2 -90.3,-492.3 -87.2,-529.5 -87.9,-543.0 -91.7,-570.8 -94.4,-599.2 -92.2,-611.0 -86.1,-619.8 -68.1,-627.1 -60.7,-634.8 -56.1,-645.6 -53.0,-656.2 -44.8,-665.5 -33.1,-673.0 -23.1,-682.2 -18.9,-695.1 -17.3,-712.1 -18.9,-725.6 -18.8,-739.1 -19.9,-751.4 -22.3,-764.8 -22.6,-778.3 -20.8,-791.1 -16.1,-801.4 -6.6,-807.0 3.7,-808.2 14.1,-808.6 39.2,-804.6 53.3,-802.9 65.7,-803.6 78.1,-805.3 88.9,-805.6 99.1,-804.4 110.9,-800.6 118.8,-800.2 118.6,-802.5"/><path class="context-dropped layer-before" d="M-13.7,21.3 -2.8,24.3 4.7,30.0 15.4,33.0 35.0,42.7 44.5,44.9 54.1,48.2 64.5,55.7 78.3,69.4 88.6,75.0 105.8,85.6 114.9,88.6 126.5,90.9 141.4,96.3 175.3,98.5 190.1,98.5 201.7,97.8 215.9,98.0 226.7,99.2 250.3,104.5"/><path class="context-dropped layer-before" d="M-61.6,16.2 -52.4,15.3"/><path class="context-dropped layer-before" d="M-17.0,24.3 -16.9,24.2"/><path class="context-added layer-after" d="M600.1,874.8 605.3,859.8 612.4,845.5 612.9,837.1 624.7,821.6 629.7,810.3 633.0,793.7 626.5,780.0 615.7,762.4 607.8,750.8 604.0,734.7 589.2,717.0 587.6,699.1 584.6,688.6 574.4,672.1 569.9,662.0 569.3,652.0 565.5,640.7 555.8,629.9 542.7,617.9 526.8,602.0 518.1,594.6 511.7,582.9 505.6,562.2 493.2,541.4 490.5,529.8 483.1,519.1 476.3,511.4 469.0,504.1 464.2,496.3 460.3,486.4 453.8,480.0 449.3,470.7 442.9,464.5 438.3,454.0 435.2,444.7 434.1,435.3 429.0,426.5 429.8,417.0 427.3,407.3 431.6,398.9 436.1,386.8 432.6,377.9 426.3,368.8 420.5,358.0 416.1,344.7 415.2,331.2 411.5,309.8 407.2,301.3 407.0,290.7 402.9,280.6 397.5,259.1 395.7,248.0 391.7,239.4 393.8,229.3 399.3,220.9 417.8,216.0 422.8,210.4 425.4,202.9 426.1,190.7 416.9,177.2 406.6,167.6 399.0,162.0 395.8,156.1 386.5,145.4"/><path class="context-added layer-after" d="M261.7,92.7 257.4,99.9 255.8,107.1 257.1,117.2 261.4,125.2 273.5,135.4 282.7,139.2 293.5,140.3 314.1,138.9 323.9,137.0 336.0,137.3 354.8,139.1 369.3,138.8 381.8,141.9 386.2,145.6"/><path class="context-added layer-after" d="M404.2,-149.8 405.6,-141.0 409.3,-131.2 412.2,-120.3 416.5,-112.2 417.4,-102.0 425.0,-80.4 425.5,-71.4 426.9,-60.9 424.6,-52.2 428.6,-33.6 431.3,-25.1 432.0,-14.7 433.7,-5.4 433.7,3.7 436.9,34.0 441.6,42.5 449.2,50.0 452.1,51.3"/><path class="context-added layer-after" d="M286.8,-107.4 286.1,-108.5"/><path class="context-added layer-after" d="M286.1,-108.5 282.6,-113.8"/><path class="context-added layer-after" d="M282.6,-113.8 281.4,-115.7"/><path class="context-added layer-after" d="M250.5,-223.0 251.5,-220.1 254.3,-217.2 257.2,-215.5 276.8,-206.9 282.2,-199.4 289.6,-191.6 297.2,-185.5 300.0,-176.1 302.0,-165.4 301.3,-155.2 297.6,-146.9 290.9,-140.9 283.7,-132.1 278.7,-124.1 282.6,-113.8"/><path class="context-added layer-after" d="M286.1,-108.5 292.6,-106.7 297.5,-106.2 306.8,-106.6 315.7,-110.6 321.2,-118.3 333.9,-133.3 338.6,-143.0 341.9,-152.7 341.8,-162.7 338.9,-184.5 338.4,-200.3 342.5,-216.6 352.2,-234.0 371.7,-242.7 391.8,-242.7 415.9,-234.5 427.7,-226.3 433.9,-206.4 425.7,-188.1 411.8,-170.7 406.6,-149.8"/><path class="context-added layer-after" d="M455.1,52.7 458.8,54.4 467.4,60.5 473.9,68.9 480.3,75.7 485.5,85.1 491.6,92.1 496.4,99.8 501.2,109.0 507.3,118.4 509.6,123.4 508.9,135.3 496.1,151.1 473.5,162.8 446.8,172.0 420.1,180.3"/><path class="context-added layer-after" d="M247.9,-230.4 250.9,-212.8 249.6,-196.3 249.5,-182.6 246.5,-136.8 246.0,-71.5 249.1,-49.4 287.9,-24.2 302.3,-3.0 314.1,19.0 306.1,34.7 293.6,43.3 285.3,51.6 273.9,68.8 261.9,92.4"/><path class="context-added layer-after" d="M248.6,-234.7 247.9,-230.4 250.4,-223.4"/><path class="context-added layer-after" d="M108.4,-930.5 109.0,-921.5 115.3,-891.5 115.1,-856.6 120.1,-833.2 120.1,-821.8 118.6,-802.1 119.8,-790.7 123.0,-780.8 123.0,-771.6 124.1,-760.0 127.7,-749.6 137.0,-727.5 141.4,-718.5 152.1,-699.8 156.0,-689.8 161.3,-680.0 168.3,-671.8 181.3,-654.0 185.3,-645.2 196.3,-628.2 203.7,-608.3 209.7,-600.2 227.2,-581.1 233.2,-559.3 235.0,-550.0 240.9,-540.0 250.2,-532.3 257.3,-522.3 262.8,-510.1 264.0,-498.0 262.5,-486.7 259.3,-478.2 258.7,-467.6 260.0,-458.5 258.3,-448.2 255.8,-438.3 256.4,-428.6 251.5,-409.0 248.7,-389.8 252.4,-378.3 266.1,-358.9 263.4,-348.6 255.8,-328.4 252.9,-317.0 253.2,-304.8 250.9,-284.7 254.7,-275.1 255.0,-263.1 251.7,-254.2 249.0,-244.6 248.8,-234.6"/><path class="context-added layer-after" d="M-13.7,21.3 -16.0,20.5 -17.6,17.3"/><path class="context-added layer-after" d="M-17.6,17.3 -17.6,17.2"/><path class="context-added layer-after" d="M-52.4,15.3 -49.4,15.0 -42.6,7.0 -31.4,3.9 -22.0,9.1 -17.6,17.3"/><path class="context-added layer-after" d="M-52.4,15.3 -61.1,16.9 -88.5,19.3 -113.1,9.5 -128.5,-3.0 -136.8,-31.0 -134.9,-48.5 -114.1,-68.1 -91.2,-76.0 -78.7,-84.2 -72.0,-101.8 -60.5,-114.6 -57.9,-120.5 -63.4,-127.9 -61.8,-137.4 -62.8,-149.6 -64.7,-162.3 -67.4,-171.9 -72.2,-184.6 -75.3,-196.1 -77.1,-207.7 -80.0,-218.5 -98.5,-271.8 -101.3,-282.3 -104.1,-302.4 -104.3,-312.9 -105.5,-323.6 -105.6,-335.3 -105.2,-346.6 -102.3,-368.7 -101.1,-392.2 -98.9,-403.6 -89.3,-440.0 -88.7,-452.4 -89.1,-464.5 -90.8,-477.2 -90.3,-492.3 -87.2,-529.5 -87.9,-543.0 -91.7,-570.8 -94.4,-599.2 -92.2,-611.0 -86.1,-619.8 -68.1,-627.1 -60.7,-634.8 -56.1,-645.6 -53.0,-656.2 -44.8,-665.5 -33.1,-673.0 -23.1,-682.2 -18.9,-695.1 -17.3,-712.1 -18.9,-725.6 -18.8,-739.1 -19.9,-751.4 -22.3,-764.8 -22.6,-778.3 -20.8,-791.1 -16.1,-801.4 -6.6,-807.0 3.7,-808.2 14.1,-808.6 39.2,-804.6 53.3,-802.9 65.7,-803.6 78.1,-805.3 88.9,-805.6 99.1,-804.4 110.9,-800.6 118.8,-800.2 118.6,-802.5"/><path class="context-added layer-after" d="M-13.7,21.3 -2.8,24.3 4.7,30.0 15.4,33.0 35.0,42.7 44.5,44.9 54.1,48.2 64.5,55.7 78.3,69.4 88.6,75.0 105.8,85.6 114.9,88.6 126.5,90.9 141.4,96.3 175.3,98.5 190.1,98.5 201.7,97.8 215.9,98.0 226.7,99.2 247.0,104.1 254.1,106.4"/><path class="context-added layer-after" d="M-61.6,16.2 -52.4,15.3"/><g class="place" data-place="trail-bigwoodstrail"><title>Big Woods Trail</title><path class="before layer-before" d="M247.9,-230.4 250.9,-212.8 249.6,-196.3 249.5,-182.6 246.5,-136.8 246.0,-71.5 249.1,-49.4 287.9,-24.2 302.3,-3.0 314.1,19.0 306.1,34.7 293.6,43.3 285.3,51.6 276.5,71.1 264.7,87.7 250.6,103.8"/><path class="before layer-before" d="M248.6,-234.7 247.9,-230.4 250.4,-223.4"/><path class="before layer-before" d="M108.4,-930.5 109.0,-921.5 115.3,-891.5 115.1,-856.6 120.1,-833.2 120.1,-821.8 118.6,-802.1 119.8,-790.7 123.0,-780.8 123.0,-771.6 124.1,-760.0 127.7,-749.6 137.0,-727.5 141.4,-718.5 152.1,-699.8 156.0,-689.8 161.3,-680.0 168.3,-671.8 181.3,-654.0 185.3,-645.2 196.3,-628.2 203.7,-608.3 209.7,-600.2 227.2,-581.1 233.2,-559.3 235.0,-550.0 240.9,-540.0 250.2,-532.3 257.3,-522.3 262.8,-510.1 264.0,-498.0 262.5,-486.7 259.3,-478.2 258.7,-467.6 260.0,-458.5 258.3,-448.2 255.8,-438.3 256.4,-428.6 251.5,-409.0 248.7,-389.8 252.4,-378.3 266.1,-358.9 263.4,-348.6 255.8,-328.4 252.9,-317.0 253.2,-304.8 250.9,-284.7 254.7,-275.1 255.0,-263.1 251.7,-254.2 249.0,-244.6 248.8,-234.6"/><path class="before layer-before" d="M250.6,103.8 250.2,104.3 259.7,123.3 277.8,128.3 308.4,128.1 328.5,122.8 350.4,119.4 375.1,122.6 381.7,124.8"/><path class="before layer-before" d="M426.3,197.7 427.1,187.9 435.6,181.6 445.6,177.4 453.7,169.8 456.9,159.5 457.3,149.3 453.7,138.7 438.9,136.6 423.3,137.8 412.6,141.4 401.4,142.9 394.7,134.1 387.0,127.3 380.9,124.2"/><path class="after layer-after" d="M247.9,-230.4 250.9,-212.8 249.6,-196.3 249.5,-182.6 246.5,-136.8 246.0,-71.5 249.1,-49.4 287.9,-24.2 302.3,-3.0 314.1,19.0 306.1,34.7 293.6,43.3 285.3,51.6 273.9,68.8 261.9,92.4"/><path class="after layer-after" d="M248.6,-234.7 247.9,-230.4 250.4,-223.4"/><path class="after layer-after" d="M108.4,-930.5 109.0,-921.5 115.3,-891.5 115.1,-856.6 120.1,-833.2 120.1,-821.8 118.6,-802.1 119.8,-790.7 123.0,-780.8 123.0,-771.6 124.1,-760.0 127.7,-749.6 137.0,-727.5 141.4,-718.5 152.1,-699.8 156.0,-689.8 161.3,-680.0 168.3,-671.8 181.3,-654.0 185.3,-645.2 196.3,-628.2 203.7,-608.3 209.7,-600.2 227.2,-581.1 233.2,-559.3 235.0,-550.0 240.9,-540.0 250.2,-532.3 257.3,-522.3 262.8,-510.1 264.0,-498.0 262.5,-486.7 259.3,-478.2 258.7,-467.6 260.0,-458.5 258.3,-448.2 255.8,-438.3 256.4,-428.6 251.5,-409.0 248.7,-389.8 252.4,-378.3 266.1,-358.9 263.4,-348.6 255.8,-328.4 252.9,-317.0 253.2,-304.8 250.9,-284.7 254.7,-275.1 255.0,-263.1 251.7,-254.2 249.0,-244.6 248.8,-234.6"/><path class="after layer-after" d="M261.7,92.7 257.4,99.9 255.8,107.1 257.1,117.2 261.4,125.2 273.5,135.4 282.7,139.2 293.5,140.3 314.1,138.9 323.9,137.0 336.0,137.3 354.8,139.1 369.3,138.8 381.8,141.9 386.2,145.6"/><path class="after layer-after" d="M426.1,190.7 416.9,177.2 406.6,167.6 399.0,162.0 395.8,156.1 386.5,145.4"/><path class="dropped layer-before" d="M280.6,128.3 308.4,128.1 328.5,122.8 350.4,119.4 375.1,122.6 381.7,124.8"/><path class="dropped layer-before" d="M433.5,183.2 435.6,181.6 445.6,177.4 453.7,169.8 456.9,159.5 457.3,149.3 453.7,138.7 438.9,136.6 433.7,136.9 423.3,137.8 412.6,141.4 401.4,142.9 394.7,134.1 387.0,127.3 380.9,124.2"/><path class="added layer-after" d="M278.1,137.3 282.7,139.2 293.5,140.3 314.1,138.9 323.9,137.0 336.0,137.3 354.8,139.1 369.3,138.8 381.8,141.9 386.2,145.6"/><path class="added layer-after" d="M419.7,181.4 416.9,177.2 406.6,167.6 399.0,162.0 395.8,156.1 386.5,145.4"/></g><g class="place" data-place="trail-burroaktrail"><title>Burr Oak Trail</title><path class="before layer-before" d="M600.1,874.8 605.3,859.8 612.4,845.5 612.9,837.1 624.7,821.6 629.7,810.3 633.0,793.7 622.5,784.4 590.8,767.6 578.4,749.4 574.6,737.5 571.7,725.1 567.5,716.8 565.0,707.9 559.1,700.9 555.9,689.2 548.6,679.4 544.5,671.2 539.0,656.8 532.4,645.9 528.2,636.4 523.1,620.6 517.4,612.4 516.7,601.7 512.9,593.6 511.7,582.9 505.6,562.2 493.2,541.4 490.5,529.8 483.1,519.1 476.3,511.4 469.0,504.1 464.2,496.3 460.3,486.4 453.8,480.0 449.3,470.7 442.9,464.5 438.3,454.0 435.2,444.7 434.1,435.3 429.0,426.5 429.8,417.0 427.3,407.3 431.6,398.9 436.1,386.8 432.6,377.9 426.3,368.8 420.5,358.0 416.1,344.7 415.2,331.2 411.5,309.8 407.2,301.3 407.0,290.7 402.9,280.6 397.5,259.1 395.7,248.0 391.7,239.4 393.8,229.3 399.3,220.9 407.8,212.8 417.5,205.6 426.3,197.7"/><path class="before layer-before" d="M600.0,875.0 597.6,887.5 596.8,899.1 597.4,908.3 597.4,920.3 600.7,941.9 623.4,996.2 611.9,1070.8 612.8,1092.2 611.4,1098.3 614.8,1121.9 614.1,1133.0 609.7,1141.4 605.5,1152.3 605.0,1161.7 605.3,1172.3 602.9,1179.2 611.9,1211.0 613.6,1227.1 615.0,1256.3 588.1,1287.5 576.0,1323.7 576.9,1349.1 593.5,1365.9 611.0,1397.2 618.6,1440.4 653.6,1461.3 712.1,1468.2 780.2,1449.9 830.5,1446.1 862.3,1484.7 859.1,1534.6 840.7,1582.0 795.5,1614.8 747.1,1630.6 716.6,1674.2 724.9,1719.7 753.5,1754.5 770.0,1781.7 765.6,1810.7 742.0,1835.8 725.0,1860.6 716.4,1886.2 717.6,1908.3 737.3,1926.6 752.1,1941.2 771.7,1964.5 791.4,1976.7 811.1,1999.9 817.3,2024.3 818.5,2041.5 798.8,2063.4 781.6,2073.2 764.7,2091.5 765.5,2093.1 765.1,2106.8 759.9,2120.4 731.9,2132.4 705.8,2128.6 677.8,2133.0 655.8,2144.8 647.4,2152.3 645.0,2149.8"/><path class="after layer-after" d="M600.1,874.8 605.3,859.8 612.4,845.5 612.9,837.1 624.7,821.6 629.7,810.3 633.0,793.7 626.5,780.0 615.7,762.4 607.8,750.8 604.0,734.7 589.2,717.0 587.6,699.1 584.6,688.6 574.4,672.1 569.9,662.0 569.3,652.0 565.5,640.7 555.8,629.9 542.7,617.9 526.8,602.0 518.1,594.6 511.7,582.9 505.6,562.2 493.2,541.4 490.5,529.8 483.1,519.1 476.3,511.4 469.0,504.1 464.2,496.3 460.3,486.4 453.8,480.0 449.3,470.7 442.9,464.5 438.3,454.0 435.2,444.7 434.1,435.3 429.0,426.5 429.8,417.0 427.3,407.3 431.6,398.9 436.1,386.8 432.6,377.9 426.3,368.8 420.5,358.0 416.1,344.7 415.2,331.2 411.5,309.8 407.2,301.3 407.0,290.7 402.9,280.6 397.5,259.1 395.7,248.0 391.7,239.4 393.8,229.3 399.3,220.9 417.8,216.0 422.8,210.4 425.4,202.9 426.1,190.7"/><path class="after layer-after" d="M600.0,875.0 597.6,887.5 596.8,899.1 597.4,908.3 597.4,920.3 600.7,941.9 623.4,996.2 611.9,1070.8 612.8,1092.2 611.4,1098.3 614.8,1121.9 614.1,1133.0 609.7,1141.4 605.5,1152.3 605.0,1161.7 605.3,1172.3 602.9,1179.2 611.9,1211.0 613.6,1227.1 615.0,1256.3 588.1,1287.5 576.0,1323.7 576.9,1349.1 593.5,1365.9 611.0,1397.2 618.6,1440.4 653.6,1461.3 712.1,1468.2 780.2,1449.9 830.5,1446.1 862.3,1484.7 859.1,1534.6 840.7,1582.0 795.5,1614.8 747.1,1630.6 716.6,1674.2 724.9,1719.7 753.5,1754.5 770.0,1781.7 765.6,1810.7 742.0,1835.8 725.0,1860.6 716.4,1886.2 717.6,1908.3 737.3,1926.6 752.1,1941.2 771.7,1964.5 791.4,1976.7 811.1,1999.9 817.3,2024.3 818.5,2041.5 798.8,2063.4 781.6,2073.2 764.7,2091.5 765.5,2093.1 765.1,2106.8 759.9,2120.4 731.9,2132.4 705.8,2128.6 677.8,2133.0 655.8,2144.8 647.4,2152.3 645.0,2149.8"/><path class="dropped layer-before" d="M615.2,780.6 590.8,767.6 578.4,749.4 574.6,737.5 571.7,725.1 567.5,716.8 565.0,707.9 559.1,700.9 555.9,689.2 548.6,679.4 544.5,671.2 539.0,656.8 532.4,645.9 528.2,636.4 523.1,620.6 517.4,612.4 517.0,607.0"/><path class="added layer-after" d="M621.9,772.5 615.7,762.4 607.8,750.8 604.0,734.7 589.2,717.0 587.6,699.1 584.6,688.6 574.4,672.1 569.9,662.0 569.3,652.0 565.5,640.7 555.8,629.9 542.7,617.9 526.8,602.0"/></g><g class="scale"><path d="M16,881 V886 H165.3 V881"/><text x="90.6" y="878">50 m</text></g></svg><div class="legend"><span><i class="key before"></i>before</span><span><i class="key after"></i>after</span><span><i class="key dropped"></i>dropped: no longer there</span><span><i class="key added"></i>added: not there before</span><span><i class="key faint dropped"></i><i class="key faint added"></i>background shapes gone and new</span><span><i class="key building"></i>buildings, walkways and water</span></div><figcaption><strong>Overview.</strong> Every place that moved, was added or was removed. Faint lines are background shapes that appeared or disappeared.</figcaption></figure>
+<section class="kind"><h2>Changed <span class="count">3</span></h2><div class="cards"><article class="card" data-place="trail-bigwoodstrail" tabindex="0"><h3>Big Woods Trail</h3><p class="meta"><code>trail-bigwoodstrail</code> · outdoors, trail</p><dl><dt>Shape</dt><dd><p>81 m dropped, 54 m added.</p></dd><dt>Length</dt><dd><p>487 m → 457 m (-30 m)</p></dd></dl></article><article class="card" data-place="trail-burroaktrail" tabindex="0"><h3>Burr Oak Trail</h3><p class="meta"><code>trail-burroaktrail</code> · outdoors, trail</p><dl><dt>Shape</dt><dd><p>69 m dropped, 68 m added.</p></dd><dt>Length</dt><dd><p>866 m → 869 m (+3 m)</p></dd></dl></article><article class="card" data-place="trail-robintrail" tabindex="0"><h3>Robin Trail</h3><p class="meta"><code>trail-robintrail</code> · outdoors, trail</p><dl><dt>Shape</dt><dd><p>Redrawn slightly: no part moved more than 3 m.</p></dd><dt>Length</dt><dd><p>488 m → 489 m (+1 m)</p></dd></dl></article></div></section>
+<section class="notes"><h2>Also changed</h2><ul><li>Natural Lands Segments layer: 17 shapes added, 16 shapes removed.</li></ul></section>
+</main>
+<script>
+const sheet = document.getElementById("sheet");
+for (const [id, cls] of [["show-before", "hide-before"], ["show-after", "hide-after"]]) {
+  const box = document.getElementById(id);
+  if (box) box.addEventListener("change", () => sheet.classList.toggle(cls, !box.checked));
+}
+const marked = document.querySelectorAll("[data-place]");
+const drawn = new Set([...document.querySelectorAll(".place")].map((el) => el.dataset.place));
+let hovered = null;
+let focused = null;
+// Leaving a card or shape waits this long before letting go of it, so crossing
+// the gap to the next one goes straight from one highlight to the other instead
+// of undimming the map for a few frames; stopping on the background still
+// lets go.
+const LET_GO_MS = 100;
+let letGo = null;
+function highlight() {
+  const place = hovered ?? focused;
+  sheet.classList.toggle("focusing", drawn.has(place));
+  for (const el of marked) el.classList.toggle("hl", el.dataset.place === place);
+}
+for (const el of marked) {
+  const place = el.dataset.place;
+  el.addEventListener("mouseenter", () => {
+    clearTimeout(letGo);
+    hovered = place;
+    highlight();
+  });
+  el.addEventListener("mouseleave", () => {
+    clearTimeout(letGo);
+    letGo = setTimeout(() => { hovered = null; highlight(); }, LET_GO_MS);
+  });
+  el.addEventListener("focus", () => { focused = place; highlight(); });
+  el.addEventListener("blur", () => { focused = null; highlight(); });
+  if (el.classList.contains("place")) {
+    el.addEventListener("click", () => {
+      const card = [...document.querySelectorAll(".card")]
+        .find((c) => c.dataset.place === place);
+      if (card) { card.scrollIntoView({ block: "center" }); card.focus(); }
+    });
+  }
+}
+</script>
+</body>
+</html>
